@@ -1,0 +1,6 @@
+{
+  "name": "九萬畝 — 名將陣法與古風戰場音效完整版",
+  "description": "3D 體素戰略沙盤遊戲，包含 16x16 沙盤派兵擴張、三大兵種相剋、名將陣法光環、赤壁火攻與萬箭齊發計策，以及純代碼 Web Audio API 古風戰場音效。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

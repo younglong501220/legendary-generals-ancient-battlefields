@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #10151c;
+    color: #f8f0dc;
+    font-family: "Noto Serif TC", "Noto Sans TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-ui {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+.font-serif-tc {
+  font-family: "Noto Serif TC", "PMingLiU", serif;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -75%) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -170%) scale(0.95);
+  }
+}
+
+.dmg-float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: "Courier New", "Noto Serif TC", monospace;
+  font-weight: 900;
+  font-size: 16px;
+  text-shadow: 0 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: floatUp 0.95s ease-out forwards;
+}
+
+.dmg-float.crit {
+  font-size: 20px;
+  color: #fde047;
+}
+.dmg-float.normal {
+  color: #ff6b6b;
+}
+.dmg-float.heal {
+  color: #4ade80;
+}
+.dmg-float.burn {
+  color: #fb923c;
+}
+.dmg-float.capture {
+  font-size: 18px;
+  color: #38bdf8;
+}
+
+.parchment-card {
+  background: linear-gradient(165deg, #f6ebd2, #dfd0a7);
+  color: #2b1d12;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), inset 0 0 16px rgba(139, 90, 43, 0.22);
+}
+
+.wood-panel {
+  background: rgba(24, 18, 13, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), inset 0 0 12px rgba(166, 124, 82, 0.16);
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #a67c52;
+  border-radius: 3px;
+}
