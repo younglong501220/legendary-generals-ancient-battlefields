@@ -1,3 +1,4 @@
+import { gamePause } from './pauseControl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BattlefieldEngine } from './game/BattlefieldEngine';
 import {
@@ -105,7 +106,13 @@ export default function App() {
     });
     engineRef.current = engine;
 
+    // 暫停鈕、P／Esc、切換分頁自動暫停（戰役結束時不顯示）
+    const unmountPause = gamePause.mount({
+      canPause: () => !engine.isFinished(),
+    });
+
     return () => {
+      unmountPause();
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }

@@ -1,3 +1,4 @@
+import { gamePause } from '../pauseControl';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -2180,6 +2181,11 @@ export class BattlefieldEngine {
     this.frameId = window.setTimeout(poll, 5);
   }
 
+  /** 給暫停功能判斷：戰役結束後不能暫停 */
+  public isFinished(): boolean {
+    return this.state.gameOver;
+  }
+
   private tick = (now = performance.now()): void => {
     if (this.disposed) return;
 
@@ -2189,7 +2195,9 @@ export class BattlefieldEngine {
 
     this.controls.update();
 
-    if (!this.state.gameOver) {
+    // 暫停中只畫面（鏡頭仍可轉動），不推進戰局
+    const paused = gamePause.isPaused();
+    if (!this.state.gameOver && !paused) {
       if (this.state.tacticCooldowns.fire > 0) {
         this.state.tacticCooldowns.fire = Math.max(0, this.state.tacticCooldowns.fire - dt);
       }
@@ -2204,7 +2212,7 @@ export class BattlefieldEngine {
       this.updateResources(dt);
     }
 
-    this.updateParticlesAndFire(rawDt);
+    if (!paused) this.updateParticlesAndFire(rawDt);
 
     // Subtle waving flags on castles & villages
     const wave = Math.sin(now * 0.005) * 0.08;
